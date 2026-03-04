@@ -5,15 +5,15 @@
                 <div class="col-lg-6 mb-5 mb-lg-0">
                     <div class="block text-center text-lg-start pe-0 pe-xl-5">
                         <h1 class="text-capitalize mb-4">Innovate. Excel. Succeed!</h1>
-                        <p class="mb-4">Unlocking Potential, Igniting Excellence</p> <a type="button"
-                            class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#applyLoan">See
+                        <p class="mb-4">Unlocking Potential, Igniting Excellence</p> <a wire:navigate type="button"
+                            class="btn btn-primary" href="{{ route('ServicesPage') }}" data-bs-toggle="modal" data-bs-target="#applyLoan">See
                             More<span style="font-size: 14px;" class="ms-2 fas fa-arrow-right"></span></a>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="ps-lg-5 text-center">
-                        <img loading="lazy" decoding="async" src="{{ asset('front/images/logo3.png') }}"
-                            alt="banner image" class="w-100" style="max-width: 430px;max-height: 400px;">
+                        <img loading="lazy" decoding="async" src="{{ asset('front/images/home.png') }}"
+                            alt="banner image" class="w-100" style="max-width: 430px;max-height: 500px;">
                     </div>
                 </div>
             </div>

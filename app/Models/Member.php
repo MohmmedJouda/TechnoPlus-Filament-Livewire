@@ -10,9 +10,9 @@ class Member extends Model
         'id',
         'name',
         'designation',
-        'fb-url',
-        'tw-url',
-        'in-url',
+        'fb_url',
+        'tw_url',
+        'in_url',
         'image',
         'status'
     ];

@@ -23,17 +23,15 @@ class PageResource extends Resource
 {
     protected static ?string $model = Page::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-duplicate';
+    
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
                 TextInput::make('title')->required()->placeholder('Enter page title'),
                 RichEditor::make('content')->columnSpan(2),
-                FileUpload::make('image')->columnSpan(2)
-                    ->disk('public')
-                    ->directory('Pages'),
+                FileUpload::make('image')->disk('public')->directory('Pages')->columnSpan(2),
                 Select::make('status')
                     ->options([
                         '1' => 'Active',

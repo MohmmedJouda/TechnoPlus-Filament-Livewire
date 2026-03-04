@@ -2,8 +2,11 @@
         <div class="card bg-transparent border-0 text-center">
             <div class="card-img">
                 @if ($member->image != '')
-                    <img loading="lazy" decoding="async" src="{{ asset('storage/' . $member->image) }}" alt="Scarlet Pena"
-                        class="rounded w-100" width="300" height="332">
+                    <div class="member-image-wrapper" style="width: 100%; height: 350px; overflow: hidden;">
+                        <img loading="lazy" decoding="async" src="{{ Storage::url($member->image) }}"
+                            alt="{{ $member->name }}" class="rounded"
+                            style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                    </div>
                 @endif
                 <ul class="card-social list-inline">
                     @if ($member->fb_url != '')

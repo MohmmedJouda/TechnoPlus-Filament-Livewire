@@ -21,8 +21,8 @@ class MemberResource extends Resource
 {
     protected static ?string $model = Member::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
+    
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function form(Schema $schema): Schema
@@ -31,9 +31,9 @@ class MemberResource extends Resource
             ->components([
                 TextInput::make('name')->required()->placeholder('Enter member name'),
                 TextInput::make('designation')->required()->placeholder('Enter designation'),
-                TextInput::make('fb_url')->url()->label('Facebook URL')->placeholder('Enter Facebook URL'),
-                TextInput::make('tw_url')->url()->label('Twitter URL')->placeholder('Enter Twitter URL'),
-                TextInput::make('in_url')->url()->label('LinkedIn URL')->placeholder('Enter LinkedIn URL'),
+                TextInput::make('fb_url')->label('Facebook URL')->placeholder('Enter Facebook URL'),
+                TextInput::make('tw_url')->label('Twitter URL')->placeholder('Enter Twitter URL'),
+                TextInput::make('in_url')->label('LinkedIn URL')->placeholder('Enter LinkedIn URL'),
                 FileUpload::make('image')
                     ->disk('public')
                     ->directory('members'),

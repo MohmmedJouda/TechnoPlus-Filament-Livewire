@@ -16,7 +16,7 @@ class MembersTable
     {
         return $table
             ->columns([
-                ImageColumn::make("image")->width(100),
+                ImageColumn::make("image")->disk('public')->circular(),
                 TextColumn::make("name"),
                 TextColumn::make("designation"),
             ])

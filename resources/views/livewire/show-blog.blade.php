@@ -74,7 +74,7 @@
                                         <article class="blog-post">
                                             <div class="post-slider slider-sm rounded">
                                                 <img loading="lazy" decoding="async"
-                                                    src="{{ asset('storage/' . $articale->image) }}" class="w-100"
+                                                    src="{{ asset($articale->image) }}" class="w-100"
                                                     width="750" height="500" alt="Post Thumbnail">
 
                                             </div>

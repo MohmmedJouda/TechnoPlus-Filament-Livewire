@@ -23,11 +23,46 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        // return $panel
+        //     ->default()
+        //     ->id('admin')
+        //     ->path('admin')
+        //     ->login()
+        //     ->colors([
+        //         'primary' => Color::Amber,
+        //     ])
+        //     ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
+        //     ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+        //     ->pages([
+        //         Dashboard::class,
+        //     ])
+        //     ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+        //     ->widgets([
+        //         AccountWidget::class,
+        //         FilamentInfoWidget::class,
+        //     ])
+        //     ->middleware([
+        //         EncryptCookies::class,
+        //         AddQueuedCookiesToResponse::class,
+        //         StartSession::class,
+        //         AuthenticateSession::class,
+        //         ShareErrorsFromSession::class,
+        //         VerifyCsrfToken::class,
+        //         SubstituteBindings::class,
+        //         DisableBladeIconComponents::class,
+        //         DispatchServingFilamentEvent::class,
+        //     ])
+        //     ->authMiddleware([
+        //         Authenticate::class,
+        //     ]);
+
         return $panel
             ->default()
             ->id('admin')
             ->path('admin')
             ->login()
+            // 1. تغيير اسم البراند (سيختفي شعار Filament ويظهر هذا النص)
+            ->brandName('TechnoPlus')
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -37,9 +72,11 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+            // 2. تعديل هذه المصفوفة لإخفاء Widgets المعلومات الافتراضية
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                // حذفنا AccountWidget و FilamentInfoWidget (رابط التوثيق)
+                // إذا أردت أن يظهر الـ Widget الخاص بك هنا حصراً:
+                \App\Filament\Widgets\StatsOverview::class,
             ])
             ->middleware([
                 EncryptCookies::class,
